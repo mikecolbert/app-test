@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page use the phone's real width, so the responsive layout works -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Content Security Policy: the browser only loads files from the places listed here.
+       There are no scripts on this page, so none are allowed. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Owala FreeSip 32 oz (student project)</title>
+
+  <!-- Browser tab icon -->
+  <link rel="icon" href="images/bottle.svg" type="image/svg+xml">
+
+  <!-- Bootstrap: the version is pinned, and "integrity" rejects the file if it was altered -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+        crossorigin="anonymous">
+  <!-- Our own styles come second so they can adjust Bootstrap's -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- "main" holds the page content. Later sections go inside it, below the hero. -->
+  <main class="flex-grow-1">
+
+    <!-- Hero: the first thing a shopper sees -->
+    <section class="container py-4" aria-labelledby="product-name">
+      <!-- Columns stack on narrow screens and sit side by side from 768px wide ("md") -->
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <h1 id="product-name" class="display-4 fw-bold">Owala FreeSip 32&nbsp;oz</h1>
+          <p class="lead">A 32 oz insulated stainless steel bottle with the FreeSip lid.</p>
+        </div>
+        <div class="col-md-6 text-center">
+          <!-- "alt" is the text a screen reader speaks in place of the drawing -->
+          <img class="hero-drawing" src="images/bottle.svg" width="240" height="520"
+               alt="Drawing of a tall teal water bottle with a dark lid that has a carry loop on top and a push button on the front.">
+        </div>
+      </div>
+    </section>
+
+    <!-- US-002 (features) and US-005 (specifications table) get their own sections here -->
+
+  </main>
+
+  <footer class="border-top py-3 text-center">
+    <div class="container">
+      <p class="mb-0">This is a student project. It is not affiliated with or endorsed by Owala.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,13 +1,13 @@
 ---
 id: US-001
 title: Product hero section
-status: ready
+status: done
 priority: 1
 points: 3
 refined: yes
 sprint: 1
-qa_signoff: pending
-security_signoff: pending
+qa_signoff: pass
+security_signoff: pass
 accepted: pending
 qa_fails: 0
 security_fails: 0
@@ -19,11 +19,11 @@ As a shopper, I want to see what the bottle is as soon as the page loads, so tha
 
 ## Acceptance criteria
 
-- [ ] Given a desktop-sized screen, when the page loads, then without scrolling I see the product name (Owala FreeSip 32 oz), a one-sentence description that makes no claim beyond "a 32 oz insulated stainless steel bottle with the FreeSip lid", and an original SVG drawing of the bottle, kept in this project's own files.
-- [ ] Given I use a screen reader, when I reach the drawing, then I hear a text description of the bottle.
-- [ ] Given a screen 320 pixels wide, when I view the section, then the text and drawing stack and nothing scrolls sideways.
-- [ ] Given I open the page, when I look at the top or bottom of it, then a visible notice says this is a student project not affiliated with or endorsed by Owala.
-- [ ] Given I view the page, when I check its images, then none is an Owala logo or an Owala photo.
+- [x] Given a desktop-sized screen, when the page loads, then without scrolling I see the product name (Owala FreeSip 32 oz), a one-sentence description that makes no claim beyond "a 32 oz insulated stainless steel bottle with the FreeSip lid", and an original SVG drawing of the bottle, kept in this project's own files.
+- [x] Given I use a screen reader, when I reach the drawing, then I hear a text description of the bottle.
+- [x] Given a screen 320 pixels wide, when I view the section, then the text and drawing stack and nothing scrolls sideways.
+- [x] Given I open the page, when I look at the top or bottom of it, then a visible notice says this is a student project not affiliated with or endorsed by Owala.
+- [x] Given I view the page, when I check its images, then none is an Owala logo or an Owala photo.
 
 ## Activity log
 
@@ -41,3 +41,7 @@ As a shopper, I want to see what the bottle is as soon as the page loads, so tha
 - 2026-12-23: Product Owner refined the criteria: FreeSip model, original SVG drawing.
 - 2026-12-23: Developer estimated the story; Product Owner marked it refined.
 - 2026-12-23: Committed to Sprint 1. Moved to the Sprint Backlog.
+- 2026-12-23: Handed to the Developer. Moved to In Development.
+- 2026-12-23: Developer finished (index.html, styles.css, images/bottle.svg). Moved to QA & Accessibility.
+- 2026-12-23: QA & Accessibility returned PASS. Moved to Security Review.
+- 2026-12-23: Security returned PASS. Story Done.
