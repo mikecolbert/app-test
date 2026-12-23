@@ -1,13 +1,13 @@
 ---
 id: US-005
 title: Specifications table
-status: ready
+status: done
 priority: 3
 points: 2
 refined: yes
 sprint: 1
-qa_signoff: pending
-security_signoff: pending
+qa_signoff: pass
+security_signoff: pass
 accepted: pending
 qa_fails: 0
 security_fails: 0
@@ -19,10 +19,10 @@ As a shopper, I want to check size and care details, so that I know the bottle f
 
 ## Acceptance criteria
 
-- [ ] Given I reach the specifications, when I read them, then I see capacity, material, dimensions, insulation, and cleaning instructions.
-- [ ] Given I use a screen reader, when I move through the table, then each value is announced with its label.
-- [ ] Given a screen 320 pixels wide, when I view the table, then all text wraps, nothing is clipped, and neither the page nor the table scrolls sideways.
-- [ ] Given any value in the table, when it is compared with the Official facts below, then it matches.
+- [x] Given I reach the specifications, when I read them, then I see capacity, material, dimensions, insulation, and cleaning instructions.
+- [x] Given I use a screen reader, when I move through the table, then each value is announced with its label.
+- [x] Given a screen 320 pixels wide, when I view the table, then all text wraps, nothing is clipped, and neither the page nor the table scrolls sideways.
+- [x] Given any value in the table, when it is compared with the Official facts below, then it matches.
 
 ## Official facts
 
@@ -51,3 +51,7 @@ As a shopper, I want to check size and care details, so that I know the bottle f
 - 2026-12-23: Product Owner refined the criteria, added official facts, and dropped weight because Owala does not publish it.
 - 2026-12-23: Developer estimated the story; Product Owner marked it refined.
 - 2026-12-23: Committed to Sprint 1. Moved to the Sprint Backlog.
+- 2026-12-23: Handed to the Developer. Moved to In Development.
+- 2026-12-23: Developer finished (index.html). Moved to QA & Accessibility.
+- 2026-12-23: QA & Accessibility returned PASS. Moved to Security Review.
+- 2026-12-23: Security returned PASS. Story Done.
