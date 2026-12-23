@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Reload every 5 seconds so the board follows the team as stories move. -->
+  <meta http-equiv="refresh" content="5">
+  <title>Kanban board</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; background: #f3f4f6; color: #111827; }
+    h1 { font-size: 1.4rem; }
+    .now { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem; border-radius: 8px; background: #e5e7eb; margin: 0 0 1rem; }
+    .now.working { background: #dbeafe; }
+    .now.quiet { background: #fef3c7; }
+    .dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #6b7280; }
+    .working .dot { background: #1d4ed8; animation: pulse 1.2s ease-in-out infinite; }
+    .quiet .dot { background: #b45309; }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) { .working .dot { animation: none; } }
+    .board { display: flex; gap: 0.75rem; align-items: flex-start; overflow-x: auto; }
+    .lane { flex: 1 0 12rem; background: #e5e7eb; border-radius: 8px; padding: 0.5rem; }
+    .lane h2 { font-size: 1rem; margin: 0.25rem 0.25rem 0.5rem; }
+    .count { font-weight: normal; color: #374151; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .card { background: #ffffff; border-radius: 6px; padding: 0.6rem; margin-bottom: 0.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+    .card a { font-weight: bold; color: #1d4ed8; }
+    .card p { margin: 0.3rem 0 0; }
+    .meta { font-size: 0.8rem; color: #374151; }
+    .signoff { display: inline-block; padding: 0 0.4rem; border-radius: 4px; background: #e5e7eb; }
+    .signoff.pass { background: #bbf7d0; }
+    .signoff.fail { background: #fecaca; }
+    .empty { color: #4b5563; font-size: 0.85rem; padding: 0.4rem; }
+  </style>
+</head>
+<body>
+  <h1>Kanban board</h1>
+  <p><a href="stories.html">Stories</a> &middot; <a href="sprints.html">Sprints and velocity</a> &middot; <a href="guide.html">Guide</a></p>
+  <p><strong>No sprint is running. Type /plan-sprint in Claude Code to start one.</strong></p>
+  <p id="now" class="now idle"><span class="dot" aria-hidden="true"></span><span id="now-text">The team is idle.</span></p>
+  <main class="board">
+      <section class="lane" aria-labelledby="lane-backlog">
+        <h2 id="lane-backlog">Product Backlog <span class="count">(0)</span></h2>
+        <ul><li class="empty">Empty</li></ul>
+      </section>
+      <section class="lane" aria-labelledby="lane-ready">
+        <h2 id="lane-ready">Sprint Backlog <span class="count">(0)</span></h2>
+        <ul><li class="empty">Empty</li></ul>
+      </section>
+      <section class="lane" aria-labelledby="lane-in-development">
+        <h2 id="lane-in-development">In Development <span class="count">(0)</span></h2>
+        <ul><li class="empty">Empty</li></ul>
+      </section>
+      <section class="lane" aria-labelledby="lane-qa-accessibility">
+        <h2 id="lane-qa-accessibility">QA &amp; Accessibility <span class="count">(0)</span></h2>
+        <ul><li class="empty">Empty</li></ul>
+      </section>
+      <section class="lane" aria-labelledby="lane-security-review">
+        <h2 id="lane-security-review">Security Review <span class="count">(0)</span></h2>
+        <ul><li class="empty">Empty</li></ul>
+      </section>
+      <section class="lane" aria-labelledby="lane-done">
+        <h2 id="lane-done">Done <span class="count">(0)</span></h2>
+        <ul><li class="empty">Empty</li></ul>
+      </section>
+  </main>
+  <!-- board-status.js is rewritten by scrum/scripts/board.js as the agents work. -->
+  <script src="board-status.js"></script>
+  <script>
+    window.ROLE_NAMES = {"product-owner":"Product Owner","developer":"Developer","qa-accessibility-tester":"QA & Accessibility Tester","security-tester":"Security Tester"};
+    (function liveStripScript() {
+  const strip = document.getElementById('now');
+  const label = document.getElementById('now-text');
+  const status = window.BOARD_STATUS;
+
+  function timeAgo(timestamp) {
+    const seconds = Math.max(0, Math.round((Date.now() - timestamp) / 1000));
+    if (seconds < 60) return seconds + ' sec ago';
+    return Math.floor(seconds / 60) + ' min ago';
+  }
+
+  function render() {
+    if (!status || status.state !== 'working') {
+      strip.className = 'now idle';
+      label.textContent = 'The team is idle. Type /work-story in Claude Code to start a story.';
+      return;
+    }
+    const active = status.active;
+    const who = active ? window.ROLE_NAMES[active.agent] || active.agent : 'Product Owner';
+    let text = who + ' is working';
+    if (active && active.story) text += ' on ' + active.story;
+    if (active) text += ' (started ' + timeAgo(active.since) + ')';
+    if (status.lastAction) {
+      const actor = status.lastAction.agent;
+      const byOther = active && actor && actor !== active.agent;
+      text += '. Last action' + (byOther ? ' (' + (window.ROLE_NAMES[actor] || actor) + ')' : '') + ': ';
+      text += status.lastAction.text + ', ' + timeAgo(status.lastActionAt) + '.';
+    }
+
+    // A long silence usually means Claude Code is waiting for the student.
+    const quiet = Date.now() - status.lastActionAt > 2 * 60 * 1000;
+    if (quiet) text += ' No activity for a while: check the chat in case it is waiting for your approval.';
+    strip.className = quiet ? 'now quiet' : 'now working';
+    label.textContent = text;
+  }
+
+  render();
+  setInterval(render, 1000);
+})();
+  </script>
+</body>
+</html>

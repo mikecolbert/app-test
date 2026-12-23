@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Product Team Kit: step-by-step guide</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 1rem; max-width: 58rem; background: #f3f4f6; color: #111827; line-height: 1.5; }
+    h1 { font-size: 1.7rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.5rem; padding-top: 0.75rem; border-top: 2px solid #d1d5db; }
+    h3 { font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
+    a { color: #1d4ed8; }
+    section, .panel { background: #ffffff; border-radius: 8px; padding: 0.9rem 1.1rem; box-shadow: 0 1px 2px rgba(0,0,0,0.15); margin: 0.75rem 0; }
+    code, kbd { background: #e5e7eb; padding: 0.1rem 0.35rem; border-radius: 4px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
+    pre { background: #111827; color: #f9fafb; padding: 0.7rem 0.9rem; border-radius: 6px; overflow-x: auto; margin: 0.5rem 0; }
+    pre code { background: none; padding: 0; color: inherit; }
+    .lead { font-size: 1.05rem; color: #374151; }
+    .note { border-left: 4px solid #1d4ed8; background: #eff6ff; padding: 0.6rem 0.9rem; border-radius: 0 6px 6px 0; margin: 0.75rem 0; }
+    .warn { border-left: 4px solid #b45309; background: #fef3c7; padding: 0.6rem 0.9rem; border-radius: 0 6px 6px 0; margin: 0.75rem 0; }
+
+    /* The four "how often" labels. Each has its own colour and always carries its words. */
+    .tag { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.1rem 0.55rem; border-radius: 999px; white-space: nowrap; border: 1px solid; }
+    .tag.computer { background: #ede9fe; border-color: #6d28d9; color: #4c1d95; }
+    .tag.project { background: #dbeafe; border-color: #1d4ed8; color: #1e3a8a; }
+    .tag.sprint { background: #dcfce7; border-color: #15803d; color: #14532d; }
+    .tag.anytime { background: #f3f4f6; border-color: #4b5563; color: #1f2937; }
+
+    ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+    ol.steps > li { counter-increment: step; position: relative; padding: 0.2rem 0 0.9rem 2.9rem; }
+    ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0.1rem; width: 2rem; height: 2rem; border-radius: 50%; background: #1d4ed8; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    ol.steps > li > strong:first-child { display: block; font-size: 1.02rem; }
+    ol.steps p { margin: 0.3rem 0; }
+
+    table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+    th, td { text-align: left; padding: 0.45rem 0.55rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+    th { background: #f9fafb; }
+    .scroll { overflow-x: auto; }
+    td:first-child code { white-space: nowrap; }
+
+    /* Simple box-and-arrow rows */
+    .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.4rem; margin: 0.75rem 0; }
+    .flow .box { flex: 1 1 8rem; background: #f9fafb; border: 2px solid #9ca3af; border-radius: 8px; padding: 0.5rem 0.6rem; text-align: center; font-size: 0.9rem; }
+    .flow .box strong { display: block; }
+    .flow .arrow { align-self: center; font-size: 1.3rem; color: #4b5563; }
+    .flow .box.computer { border-color: #6d28d9; background: #f5f3ff; }
+    .flow .box.project { border-color: #1d4ed8; background: #eff6ff; }
+    .flow .box.sprint { border-color: #15803d; background: #f0fdf4; }
+    .flow .box.done { border-color: #15803d; background: #dcfce7; }
+    /* The story's path across the board: always one row on a wide screen. */
+    .flow.tight { flex-wrap: nowrap; gap: 0.25rem; }
+    .flow.tight .box { flex: 1 1 0; min-width: 0; padding: 0.4rem 0.25rem; font-size: 0.8rem; }
+    .flow.tight .arrow { font-size: 1rem; }
+    @media (max-width: 40rem) {
+      .flow, .flow.tight { flex-direction: column; flex-wrap: nowrap; }
+      .flow .arrow { transform: rotate(90deg); }
+    }
+    .loopback { text-align: center; color: #374151; font-size: 0.9rem; border: 2px dashed #9ca3af; border-top: 0; border-radius: 0 0 10px 10px; padding: 0.3rem; margin: -0.3rem 8% 0.75rem; }
+
+    figure { margin: 0.75rem 0; }
+    figcaption { font-size: 0.88rem; color: #374151; margin-top: 0.3rem; }
+    svg { width: 100%; height: auto; display: block; }
+    svg text { font-family: system-ui, sans-serif; fill: #111827; }
+    svg .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    svg .small { font-size: 13px; fill: #374151; }
+
+    .tree { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; line-height: 1.7; margin: 0; padding: 0; list-style: none; }
+    .tree ul { list-style: none; margin: 0; padding-left: 1.4rem; border-left: 1px solid #d1d5db; }
+    .tree .why { font-family: system-ui, sans-serif; color: #374151; }
+    .tree .app { color: #14532d; font-weight: 700; }
+    nav ol { columns: 2; margin: 0; padding-left: 1.2rem; }
+    @media (max-width: 40rem) { nav ol { columns: 1; } }
+    @media print { body { background: #ffffff; max-width: none; } section, .panel { box-shadow: none; border: 1px solid #d1d5db; } pre { background: #f3f4f6; color: #111827; } h2 { break-after: avoid; } }
+  </style>
+</head>
+<body>
+  <h1>AI Product Team Kit</h1>
+  <p class="lead">A step-by-step guide to building an app with an AI product team, using Scrum.</p>
+  <p><a href="board.html">Kanban board</a> &middot; <a href="stories.html">Stories</a> &middot; <a href="sprints.html">Sprints and velocity</a></p>
+
+  <nav class="panel" aria-label="Contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#overview">The big picture</a></li>
+      <li><a href="#computer">Set up your computer</a></li>
+      <li><a href="#project">Start a new project</a></li>
+      <li><a href="#sprint">Run a sprint</a></li>
+      <li><a href="#anytime">Things you can do at any time</a></li>
+      <li><a href="#commands">All the commands</a></li>
+      <li><a href="#git">How your work is saved to GitHub</a></li>
+      <li><a href="#folders">What is in your project folder</a></li>
+      <li><a href="#trouble">When something goes wrong</a></li>
+      <li><a href="#words">Words to know</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================================================ -->
+  <h2 id="overview">1. The big picture</h2>
+
+  <p>You are the <strong>stakeholder</strong>: the person who decides what the product should do. You talk to one AI agent, the <strong>Product Owner</strong>. It writes user stories with you, plans sprints with you, and hands each story to three specialist agents.</p>
+
+  <figure class="panel">
+    <svg viewBox="0 0 720 262" role="img" aria-label="Diagram of the team. You talk to the Product Owner. The Product Owner hands work to the Developer, the QA and Accessibility Tester, and the Security Tester.">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#4b5563" />
+        </marker>
+      </defs>
+      <rect x="250" y="8" width="220" height="52" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+      <text x="360" y="31" text-anchor="middle" font-size="16" font-weight="700">You</text>
+      <text x="360" y="50" text-anchor="middle" class="small">the stakeholder</text>
+
+      <line x1="360" y1="60" x2="360" y2="96" stroke="#4b5563" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+      <text x="372" y="83" class="small">you talk only to the Product Owner</text>
+
+      <rect x="230" y="98" width="260" height="56" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+      <text x="360" y="122" text-anchor="middle" font-size="16" font-weight="700">Product Owner</text>
+      <text x="360" y="142" text-anchor="middle" class="small">writes stories, runs the sprint</text>
+
+      <line x1="300" y1="154" x2="140" y2="196" stroke="#4b5563" stroke-width="2" marker-end="url(#arrow)" />
+      <line x1="360" y1="154" x2="360" y2="196" stroke="#4b5563" stroke-width="2" marker-end="url(#arrow)" />
+      <line x1="420" y1="154" x2="580" y2="196" stroke="#4b5563" stroke-width="2" marker-end="url(#arrow)" />
+
+      <rect x="30" y="198" width="210" height="56" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2" />
+      <text x="135" y="222" text-anchor="middle" font-size="15" font-weight="700">Developer</text>
+      <text x="135" y="241" text-anchor="middle" class="small">estimates and builds</text>
+
+      <rect x="255" y="198" width="210" height="56" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2" />
+      <text x="360" y="222" text-anchor="middle" font-size="15" font-weight="700">QA &amp; Accessibility Tester</text>
+      <text x="360" y="241" text-anchor="middle" class="small">checks it works for everyone</text>
+
+      <rect x="480" y="198" width="210" height="56" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2" />
+      <text x="585" y="222" text-anchor="middle" font-size="15" font-weight="700">Security Tester</text>
+      <text x="585" y="241" text-anchor="middle" class="small">checks it is safe</text>
+    </svg>
+    <figcaption>The two testers report problems but never fix them. A story with a problem goes back to the Developer.</figcaption>
+  </figure>
+
+  <h3>What you do once, and what you repeat</h3>
+  <p>Every step in this guide carries one of four labels, so you always know how often it applies.</p>
+  <div class="flow">
+    <div class="box computer"><span class="tag computer">Once per computer</span><strong>Set up your computer</strong>Install the tools. You never repeat this on the same computer.</div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="box project"><span class="tag project">Once per project</span><strong>Start a new project</strong>Do this each time you begin a new app.</div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="box sprint"><span class="tag sprint">Every sprint</span><strong>Run a sprint</strong>Plan, work, review, look back. Then do it again.</div>
+  </div>
+  <p>The fourth label, <span class="tag anytime">Any time</span>, marks things you can do whenever you like.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="computer">2. Set up your computer <span class="tag computer">Once per computer</span></h2>
+  <p>Do these steps the first time you use the kit on a computer. They are the same on Windows and macOS.</p>
+
+  <section>
+    <ol class="steps">
+      <li><strong>Install Visual Studio Code</strong>
+        <p>Download it from <code>code.visualstudio.com</code> and install it. VS Code is the editor you will work in.</p></li>
+      <li><strong>Install Node.js</strong>
+        <p>Download the <strong>LTS</strong> version from <code>nodejs.org</code> and install it with the default options. The kit's scripts run on Node.js.</p></li>
+      <li><strong>Install Git</strong>
+        <p>Download it from <code>git-scm.com</code> and install it with the default options. Git records the history of your project. On a Mac it may already be installed.</p></li>
+      <li><strong>Create a GitHub account</strong>
+        <p>Sign up at <code>github.com</code> if you do not have an account. GitHub is where your project is stored online.</p></li>
+      <li><strong>Add Claude Code to VS Code</strong>
+        <p>In VS Code, open the Extensions view (the four-squares icon in the left bar). Search for <strong>Claude Code</strong>, choose the one published by <strong>Anthropic</strong>, and select Install. Then open the Claude panel (the orange spark icon) and sign in.</p></li>
+      <li><strong>Check that everything is installed</strong>
+        <p>In VS Code choose <kbd>Terminal</kbd> &gt; <kbd>New Terminal</kbd> and run these two commands. Each should print a version number.</p>
+        <pre><code>node --version
+git --version</code></pre>
+        <p>If either one says "command not found", close VS Code completely, open it again, and try once more.</p></li>
+    </ol>
+  </section>
+  <div class="note"><strong>Signing in to GitHub from your computer.</strong> The first time the team sends your work to GitHub, your computer has to sign in. If it has not, the Product Owner tells you the one command to run. You sign in yourself: the team never asks for your password.</div>
+
+  <!-- ============================================================ -->
+  <h2 id="project">3. Start a new project <span class="tag project">Once per project</span></h2>
+  <p>Do these steps each time you begin a new app. You do not need to repeat section 2.</p>
+
+  <section>
+    <ol class="steps">
+      <li><strong>Create a repository on GitHub</strong>
+        <p>On <code>github.com</code>, choose <strong>New repository</strong>. Give it a name, set it to <strong>Public</strong>, and tick <strong>Add a README file</strong>. Copy the repository's web address, for example <code>https://github.com/your-name/your-app</code>.</p></li>
+      <li><strong>Put the kit in a project folder</strong>
+        <p>Choose one of these two ways. Both end with the same result.</p>
+        <p><strong>Way A: unzip and rename (simplest).</strong> Unzip <code>ai-product-team-kit.zip</code>. If that gives you a folder named <code>ai-product-team-kit</code>, rename it to your project's name. That folder is now your project folder. The next step connects it to GitHub.</p>
+        <p><strong>Way B: clone first with GitHub Desktop.</strong> In GitHub Desktop choose <kbd>File</kbd> &gt; <kbd>Clone repository</kbd> and clone the repository you just made. Unzip the kit, then move <em>everything</em> from the unzipped folder into the cloned folder. The cloned folder is your project folder.</p>
+        <div class="warn">The kit includes two hidden items, <code>.claude</code> and <code>.gitignore</code>, and the commands will not work without them. Way A keeps them automatically. For Way B, show hidden files before you move anything: on a Mac press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> in Finder, and on Windows choose <kbd>View</kbd> &gt; <kbd>Show</kbd> &gt; <kbd>Hidden items</kbd> in File Explorer. Your project folder should contain <code>scrum</code>, <code>.claude</code>, <code>CLAUDE.md</code>, and <code>.gitignore</code>.</div></li>
+      <li><strong>Open the folder in VS Code</strong>
+        <p>Choose <kbd>File</kbd> &gt; <kbd>Open Folder</kbd> and pick your project folder. Open the project folder itself, not the <code>scrum</code> folder inside it. If VS Code or Claude Code asks whether you trust the folder, say yes: that lets the kit's settings load.</p></li>
+      <li><strong>Connect the project to GitHub</strong>
+        <p>Open the Claude panel and type the command with your repository's address:</p>
+        <pre><code>/setup-repo https://github.com/your-name/your-app</code></pre>
+        <p>Run this whichever way you chose in step 2. The Product Owner may ask for your name and email, then saves the kit to your repository. Your README is kept.</p></li>
+      <li><strong>Describe your product</strong>
+        <pre><code>/create-backlog A web app where students can ...</code></pre>
+        <p>The Product Owner may ask a few questions, including which technologies to build with. It then writes 5 to 10 user stories into the <strong>product backlog</strong> and writes the first version of your README.</p></li>
+      <li><strong>Open the board</strong>
+        <p>In your file browser, open the <code>scrum</code> folder and double-click <code>board.html</code>. It opens in your web browser and updates itself every few seconds. Keep it open beside VS Code.</p></li>
+    </ol>
+  </section>
+  <p>Your project is ready. Everything from here on happens in sprints.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="sprint">4. Run a sprint <span class="tag sprint">Every sprint</span></h2>
+  <p>A sprint is a promise to finish a fixed set of stories. You repeat these four steps for every sprint, for as long as the project lasts.</p>
+
+  <figure class="panel">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Diagram of the sprint cycle. Plan with the plan-sprint command, work with the work-story command, review with the sprint-review command, look back with the retro command, then return to plan for the next sprint.">
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#15803d" />
+        </marker>
+      </defs>
+      <!-- the four steps -->
+      <rect x="40" y="20" width="230" height="78" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2" />
+      <text x="155" y="48" text-anchor="middle" font-size="16" font-weight="700">1. Plan</text>
+      <text x="155" y="70" text-anchor="middle" font-size="15" class="mono">/plan-sprint</text>
+      <text x="155" y="88" text-anchor="middle" class="small">choose stories that fit</text>
+
+      <rect x="450" y="20" width="230" height="78" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2" />
+      <text x="565" y="48" text-anchor="middle" font-size="16" font-weight="700">2. Work</text>
+      <text x="565" y="70" text-anchor="middle" font-size="15" class="mono">/work-story US-003</text>
+      <text x="565" y="88" text-anchor="middle" class="small">once for each story</text>
+
+      <rect x="450" y="202" width="230" height="78" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2" />
+      <text x="565" y="230" text-anchor="middle" font-size="16" font-weight="700">3. Review</text>
+      <text x="565" y="252" text-anchor="middle" font-size="15" class="mono">/sprint-review</text>
+      <text x="565" y="270" text-anchor="middle" class="small">accept or reject each story</text>
+
+      <rect x="40" y="202" width="230" height="78" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2" />
+      <text x="155" y="230" text-anchor="middle" font-size="16" font-weight="700">4. Look back</text>
+      <text x="155" y="252" text-anchor="middle" font-size="15" class="mono">/retro</text>
+      <text x="155" y="270" text-anchor="middle" class="small">agree what to change</text>
+
+      <!-- arrows clockwise -->
+      <line x1="270" y1="59" x2="448" y2="59" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow2)" />
+      <line x1="565" y1="98" x2="565" y2="200" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow2)" />
+      <line x1="450" y1="241" x2="272" y2="241" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow2)" />
+      <line x1="155" y1="202" x2="155" y2="100" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow2)" />
+
+      <text x="360" y="144" text-anchor="middle" font-size="17" font-weight="700">One sprint</text>
+      <text x="360" y="166" text-anchor="middle" class="small">then start the next one</text>
+    </svg>
+  </figure>
+
+  <section>
+    <ol class="steps">
+      <li><strong>Plan the sprint</strong>
+        <pre><code>/plan-sprint</code></pre>
+        <p>You and the Product Owner agree three things:</p>
+        <ul>
+          <li><strong>Capacity:</strong> how many story points the sprint can hold. From the second sprint on, the Product Owner suggests your average velocity.</li>
+          <li><strong>Stories:</strong> which stories from the top of the product backlog fit inside that capacity. Each one is <em>refined</em> first: its acceptance criteria are sharpened and the Developer estimates its points.</li>
+          <li><strong>Sprint goal:</strong> one sentence saying what the sprint achieves for users.</li>
+        </ul>
+        <p>When the sprint starts, its stories move to the <strong>Sprint Backlog</strong> lane and are locked.</p></li>
+      <li><strong>Work each story</strong>
+        <pre><code>/work-story US-003</code></pre>
+        <p>Run this once for each story in the sprint. The Product Owner moves the story across the board and tells you each time it changes hands. Watch the strip at the top of the board: it names who is working and their latest action.</p>
+        <div class="flow tight" role="img" aria-label="A story moves from Sprint Backlog to In Development, then QA and Accessibility, then Security Review, then Done.">
+          <div class="box">Sprint Backlog</div><div class="arrow" aria-hidden="true">&rarr;</div>
+          <div class="box"><strong>In Development</strong>Developer</div><div class="arrow" aria-hidden="true">&rarr;</div>
+          <div class="box"><strong>QA &amp; Accessibility</strong>Tester</div><div class="arrow" aria-hidden="true">&rarr;</div>
+          <div class="box"><strong>Security Review</strong>Tester</div><div class="arrow" aria-hidden="true">&rarr;</div>
+          <div class="box done"><strong>Done</strong></div>
+        </div>
+        <div class="loopback">&larr; If either tester finds a problem, the story goes back to In Development and is tested again.</div>
+        <p>When a story reaches Done, it is saved to GitHub as one commit.</p></li>
+      <li><strong>Review the sprint</strong>
+        <pre><code>/sprint-review</code></pre>
+        <p>The Product Owner shows you each finished story and asks whether you <strong>accept</strong> or <strong>reject</strong> it. Look at it working before you answer: this decision is yours alone.</p>
+        <ul>
+          <li>An accepted story counts toward your velocity.</li>
+          <li>A rejected or unfinished story earns no points and returns to the product backlog. There is no partial credit.</li>
+          <li>For a rejected story, you choose whether to take its code out of this release or leave it in to fix next sprint.</li>
+        </ul>
+        <p>The Product Owner then updates your README and gives you a link. Open it on GitHub and choose <strong>Create pull request</strong>, then <strong>Merge pull request</strong>. Keep the default option, "Create a merge commit". Merging is your sign-off on the release.</p></li>
+      <li><strong>Look back</strong>
+        <pre><code>/retro</code></pre>
+        <p>The Product Owner shows what the numbers say, such as how often stories failed testing, and asks what went well and what to change. Changes you agree become rules the whole team follows from the next sprint.</p></li>
+    </ol>
+  </section>
+
+  <h3>The rules of a sprint</h3>
+  <div class="panel">
+    <ul>
+      <li><strong>Two backlogs.</strong> The product backlog is yours to change at any time. The sprint backlog belongs to the team: once a sprint starts, you cannot change its stories or add new ones.</li>
+      <li><strong>New ideas wait.</strong> An idea you have during a sprint goes into the product backlog and can be chosen at the next sprint planning.</li>
+      <li><strong>Only sprint stories get built.</strong> <code>/work-story</code> works only on stories in the current sprint.</li>
+      <li><strong>A way out.</strong> If the plan turns out to be wrong, ask the Product Owner to remove a story from the sprint or to cancel the sprint. Both are recorded.</li>
+      <li><strong>A sprint is measured in points, not days.</strong> It ends when you run <code>/sprint-review</code>.</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="anytime">5. Things you can do at any time <span class="tag anytime">Any time</span></h2>
+
+  <h3>Look at the three pages</h3>
+  <div class="panel scroll">
+    <table>
+      <thead><tr><th>Page</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td><a href="board.html"><code>scrum/board.html</code></a></td><td>The Kanban board, and who is working right now</td></tr>
+        <tr><td><a href="stories.html"><code>scrum/stories.html</code></a></td><td>Every story. Select one to see its acceptance criteria.</td></tr>
+        <tr><td><a href="sprints.html"><code>scrum/sprints.html</code></a></td><td>The current sprint, your velocity chart, and every past sprint</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Change the product backlog yourself</h3>
+  <p>You can always ask the Product Owner to add, change, or remove a story. To do it yourself from the stories page, start the project's small web server. In VS Code choose <kbd>Terminal</kbd> &gt; <kbd>New Terminal</kbd> and run:</p>
+  <pre><code>node scrum/scripts/server.js</code></pre>
+  <p>Open the address it prints, usually <code>http://localhost:4173/scrum/stories.html</code>. The page can now add a story, delete a story, and change a priority. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal to stop the server.</p>
+  <ul>
+    <li>A story you add goes into the product backlog and is refined before it can enter a sprint.</li>
+    <li>A deleted story is moved to <code>scrum/backlog/_deleted</code>, so it can be restored.</li>
+    <li>A story in a sprint is locked on this page.</li>
+  </ul>
+
+  <h3>Publish your app</h3>
+  <pre><code>/package</code></pre>
+  <p>This copies only your app's files into a folder named <code>deploy</code>. The <code>scrum</code> folder, the Claude Code files, hidden files, and anything that looks like a secret are left out. Publish the contents of <code>deploy</code>, not your project folder.</p>
+  <div class="note">Your GitHub repository is public, so your stories and sprint records can still be read there. Packaging keeps them off your live site. It does not make them private.</div>
+
+  <h3>Change which AI model an agent uses</h3>
+  <p>Each agent is a file in <code>.claude/agents</code>. Near the top of each file is a line such as <code>model: sonnet</code>. Change it to <code>opus</code>, <code>sonnet</code>, or <code>haiku</code> and save, then reload the window (see section 9). Opus is the most capable and uses your allowance fastest. Haiku is the fastest and cheapest.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="commands">6. All the commands</h2>
+  <p>Type a command into the Claude panel in VS Code. Every command starts with a slash.</p>
+  <div class="panel scroll">
+    <table>
+      <thead><tr><th>Command</th><th>When</th><th>What you add after it</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><code>/setup-repo</code></td><td><span class="tag project">Once per project</span></td><td>The address of your GitHub repository</td><td>Connects the project to GitHub and saves the kit to it</td></tr>
+        <tr><td><code>/create-backlog</code></td><td><span class="tag project">Once per project</span></td><td>A sentence or two describing your product</td><td>Writes 5 to 10 user stories into the product backlog and starts your README</td></tr>
+        <tr><td><code>/plan-sprint</code></td><td><span class="tag sprint">Every sprint</span></td><td>Nothing, or the stories or goal you have in mind</td><td>Agrees a capacity, refines and chooses stories, sets the sprint goal, starts the sprint</td></tr>
+        <tr><td><code>/work-story</code></td><td><span class="tag sprint">Every sprint</span>, once per story</td><td>A story ID, such as <code>US-003</code></td><td>Builds the story, tests it for quality, accessibility and security, and saves it to GitHub when it is Done</td></tr>
+        <tr><td><code>/sprint-review</code></td><td><span class="tag sprint">Every sprint</span></td><td>Nothing</td><td>You accept or reject each finished story. The sprint closes, velocity is recorded, and the release is prepared</td></tr>
+        <tr><td><code>/retro</code></td><td><span class="tag sprint">Every sprint</span></td><td>Nothing</td><td>Reviews the sprint and records what the team will change</td></tr>
+        <tr><td><code>/refine</code></td><td><span class="tag anytime">Any time</span></td><td>Story IDs, or nothing for the top of the backlog</td><td>Sharpens acceptance criteria and estimates points ahead of planning</td></tr>
+        <tr><td><code>/board</code></td><td><span class="tag anytime">Any time</span></td><td>Nothing</td><td>Shows the board and the current sprint in the chat</td></tr>
+        <tr><td><code>/update-readme</code></td><td><span class="tag anytime">Any time</span></td><td>Nothing</td><td>Brings your README up to date with what the app does now</td></tr>
+        <tr><td><code>/package</code></td><td><span class="tag anytime">Any time</span></td><td>Nothing</td><td>Copies only your app into the <code>deploy</code> folder, ready to publish</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>There is one command you type in the VS Code terminal instead of the Claude panel:</p>
+  <div class="panel scroll">
+    <table>
+      <thead><tr><th>Terminal command</th><th>When</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><code>node scrum/scripts/server.js</code></td><td><span class="tag anytime">Any time</span></td><td>Starts the local web server, so the stories page can add, delete, and re-prioritise stories</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">You can also just talk to the Product Owner in plain words. "Add a story for a dark mode" or "Take US-006 out of this sprint" both work.</div>
+
+  <!-- ============================================================ -->
+  <h2 id="git">7. How your work is saved to GitHub</h2>
+  <p>Your repository has two <strong>branches</strong>, which are two lines of history. The team does all of this for you.</p>
+  <ul>
+    <li><code>develop</code> holds work in progress. Every finished story is one commit on it.</li>
+    <li><code>main</code> holds what you have reviewed and released. It changes only when you merge a pull request at the end of a sprint.</li>
+  </ul>
+
+  <figure class="panel">
+    <svg viewBox="0 0 720 236" role="img" aria-label="Diagram of the two branches. Setup creates main and develop. On develop there is one commit when the sprint is planned, one for each finished story, and one when the sprint is closed and tagged. A pull request that you merge then copies develop into main.">
+      <defs>
+        <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8" />
+        </marker>
+      </defs>
+      <!-- main -->
+      <text x="12" y="57" font-size="15" font-weight="700" class="mono">main</text>
+      <line x1="90" y1="52" x2="700" y2="52" stroke="#6b7280" stroke-width="3" />
+      <!-- develop -->
+      <text x="12" y="157" font-size="15" font-weight="700" class="mono">develop</text>
+      <line x1="150" y1="152" x2="700" y2="152" stroke="#15803d" stroke-width="3" />
+
+      <!-- setup, and the branch down to develop -->
+      <circle cx="120" cy="52" r="9" fill="#ffffff" stroke="#6b7280" stroke-width="3" />
+      <text x="120" y="28" text-anchor="middle" class="small">set up</text>
+      <path d="M120,61 C120,120 135,152 160,152" fill="none" stroke="#15803d" stroke-width="3" />
+
+      <!-- commits on develop -->
+      <circle cx="220" cy="152" r="9" fill="#ffffff" stroke="#15803d" stroke-width="3" />
+      <text x="220" y="184" text-anchor="middle" class="small">sprint</text>
+      <text x="220" y="200" text-anchor="middle" class="small">planned</text>
+
+      <circle cx="320" cy="152" r="9" fill="#15803d" stroke="#15803d" stroke-width="3" />
+      <text x="320" y="184" text-anchor="middle" class="small">story</text>
+      <text x="320" y="200" text-anchor="middle" class="small">US-003</text>
+
+      <circle cx="420" cy="152" r="9" fill="#15803d" stroke="#15803d" stroke-width="3" />
+      <text x="420" y="184" text-anchor="middle" class="small">story</text>
+      <text x="420" y="200" text-anchor="middle" class="small">US-004</text>
+
+      <circle cx="520" cy="152" r="9" fill="#ffffff" stroke="#15803d" stroke-width="3" />
+      <text x="520" y="184" text-anchor="middle" class="small">sprint closed</text>
+      <text x="520" y="200" text-anchor="middle" class="small">tag: sprint-01</text>
+
+      <!-- the pull request up to main -->
+      <path d="M529,146 C570,130 600,90 618,63" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrow3)" />
+      <circle cx="625" cy="52" r="9" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3" />
+      <text x="625" y="28" text-anchor="middle" class="small">released</text>
+      <text x="478" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">pull request</text>
+      <text x="478" y="121" text-anchor="middle" class="small">you merge it</text>
+    </svg>
+    <figcaption>Filled green dots are finished stories. The dashed line is the pull request you merge at the end of each sprint.</figcaption>
+  </figure>
+
+  <div class="panel">
+    <ul>
+      <li><strong>Your README</strong> is your repository's front page. The Product Owner keeps it up to date and lists only features you have accepted. Anything you write in it yourself is kept. A sprint cannot be released until the README reflects it.</li>
+      <li><strong>Secrets are checked.</strong> Before every commit the team looks for passwords and keys. If it finds one, nothing is saved until the secret is moved into a <code>.env</code> file, which Git never uploads.</li>
+      <li><strong>Working offline is fine.</strong> If GitHub cannot be reached, the commit is kept on your computer and sent the next time a push succeeds.</li>
+      <li><strong>Each sprint is tagged</strong> (<code>sprint-01</code>, <code>sprint-02</code>, ...), so you can always see the project exactly as it stood at the end of any sprint.</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="folders">8. What is in your project folder</h2>
+  <p>Your app and the kit are kept apart, so the app can be published without the kit.</p>
+  <div class="panel">
+    <ul class="tree">
+      <li>your-project/
+        <ul>
+          <li><span class="app">index.html, css/, js/, ...</span> <span class="why">&larr; your app. The Developer builds it here.</span></li>
+          <li>README.md <span class="why">&larr; your repository's front page</span></li>
+          <li>scrum/ <span class="why">&larr; the kit. Never published with your app.</span>
+            <ul>
+              <li>guide.html <span class="why">&larr; this guide</span></li>
+              <li>board.html, stories.html, sprints.html <span class="why">&larr; the three pages</span></li>
+              <li>backlog/ <span class="why">&larr; one file for each user story</span></li>
+              <li>sprints/ <span class="why">&larr; one file for each sprint</span></li>
+              <li>scripts/ <span class="why">&larr; the kit's programs</span></li>
+            </ul>
+          </li>
+          <li>.claude/ <span class="why">&larr; the agents and the commands (hidden)</span></li>
+          <li>CLAUDE.md <span class="why">&larr; the rules every agent follows, and your tech stack</span></li>
+          <li>.gitignore <span class="why">&larr; files Git must never upload (hidden)</span></li>
+          <li>deploy/ <span class="why">&larr; made by /package. This is what you publish.</span></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <p>The board, stories, and sprints pages and <code>BOARD.md</code> are rebuilt automatically, so do not edit them by hand.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="trouble">9. When something goes wrong</h2>
+  <p>Many fixes begin with reloading the window. In VS Code press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (Windows) or <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (Mac), type <strong>Reload Window</strong>, and press Enter.</p>
+  <div class="panel scroll">
+    <table>
+      <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>The slash commands are missing, or Claude does not act as the Product Owner</td><td>Check that VS Code has your project folder open, not the <code>scrum</code> folder or a folder above it. Check that the hidden <code>.claude</code> folder exists. Then reload the window.</td></tr>
+        <tr><td>Nothing seems to be happening</td><td>Look at the strip at the top of the board. Blue means work is under way. Amber means no activity for two minutes: look in the Claude panel for a question waiting for your answer.</td></tr>
+        <tr><td>The board always says the team is idle</td><td>Open <code>scrum/board.html</code> in a normal browser such as Chrome or Edge, not in VS Code's preview.</td></tr>
+        <tr><td>The Product Owner says a story is not in the current sprint</td><td>Only stories chosen at sprint planning can be built. Run <code>/plan-sprint</code>, or wait for the next sprint.</td></tr>
+        <tr><td>The Product Owner says a sprint is already running</td><td>Finish the current one with <code>/sprint-review</code> before planning the next.</td></tr>
+        <tr><td>The stories page says it is read-only</td><td>Start the server with <code>node scrum/scripts/server.js</code> and open the address it prints.</td></tr>
+        <tr><td>You are told the work could not be pushed to GitHub</td><td>Your work is safe on your computer. Check your internet connection and that you are signed in to GitHub. It is sent with the next successful push.</td></tr>
+        <tr><td>A commit is refused because of a possible secret</td><td>Ask the Product Owner to have the Developer move the value into a <code>.env</code> file. If it is only a placeholder, the Developer can mark that line "not a secret".</td></tr>
+        <tr><td>The release is refused because the README has not changed</td><td>Run <code>/update-readme</code>, then ask the Product Owner to prepare the release again.</td></tr>
+        <tr><td>A story keeps failing its tests</td><td>After three failures the Product Owner stops and asks you what to do. You can simplify the story, split it, or remove it from the sprint.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="words">10. Words to know</h2>
+  <div class="panel scroll">
+    <table>
+      <tbody>
+        <tr><th scope="row">User story</th><td>A small piece of what the product should do, written from a user's point of view: "As a ..., I want ..., so that ...".</td></tr>
+        <tr><th scope="row">Acceptance criteria</th><td>The checks that decide whether a story is finished, written as "Given ..., when ..., then ...".</td></tr>
+        <tr><th scope="row">Product backlog</th><td>The ordered list of every story the product might need. It changes all the time.</td></tr>
+        <tr><th scope="row">Sprint</th><td>A commitment to finish a fixed set of stories.</td></tr>
+        <tr><th scope="row">Sprint backlog</th><td>The stories committed to the current sprint. It belongs to the team.</td></tr>
+        <tr><th scope="row">Refinement</th><td>Making a story ready for a sprint: clear criteria and a point estimate.</td></tr>
+        <tr><th scope="row">Story points</th><td>A measure of a story's relative size and uncertainty, on the scale 1, 2, 3, 5, 8. Points are not hours.</td></tr>
+        <tr><th scope="row">Capacity</th><td>How many points a sprint is allowed to hold.</td></tr>
+        <tr><th scope="row">Velocity</th><td>How many points the team actually completed in a sprint. Only stories that are done and accepted count.</td></tr>
+        <tr><th scope="row">Definition of Done</th><td>What "finished" means for the team: every criterion met, and both testers passed the story.</td></tr>
+        <tr><th scope="row">Sprint review</th><td>The meeting at the end of a sprint where you accept or reject the finished work.</td></tr>
+        <tr><th scope="row">Retrospective</th><td>The meeting where the team looks at how the sprint went and agrees what to improve.</td></tr>
+        <tr><th scope="row">Commit</th><td>One saved step in your project's history.</td></tr>
+        <tr><th scope="row">Branch</th><td>A separate line of history. This kit uses <code>main</code> and <code>develop</code>.</td></tr>
+        <tr><th scope="row">Pull request</th><td>GitHub's page for reviewing and approving the move of work from one branch into another.</td></tr>
+        <tr><th scope="row">Accessibility</th><td>Making the app usable by people with disabilities, for example with a keyboard or a screen reader.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

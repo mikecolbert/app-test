@@ -1,0 +1,63 @@
+{
+  "agent": "product-owner",
+  "permissions": {
+    "allow": [
+      "Bash(node scrum/scripts/board.js:*)",
+      "Bash(node scrum/scripts/sprint.js:*)",
+      "Bash(node scrum/scripts/git.js:*)",
+      "Bash(node scrum/scripts/package.js:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scrum/scripts/board.js\" hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scrum/scripts/board.js\" hook"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scrum/scripts/board.js\" hook"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scrum/scripts/board.js\" hook"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scrum/scripts/board.js\" hook"
+          }
+        ]
+      }
+    ]
+  }
+}

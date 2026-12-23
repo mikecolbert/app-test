@@ -1,0 +1,92 @@
+# One .gitignore at the top of the project covers every folder below it.
+# A pattern without a leading slash, such as .env, matches at any depth.
+
+# OS generated files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editor files
+.idea/
+*.swp
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Secrets and environment settings: never commit these
+.env
+*.env
+.env.*
+# An example file with placeholder values is safe, and helps teammates
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# SQLite data files (local dev database)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Node.js
+node_modules/
+.npm/
+
+# Build and deployment output
+dist/
+build/
+out/
+.next/
+.cache/
+.vercel/
+.netlify/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Python bytecode files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python egg files
+*.egg-info/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing
+.coverage
+coverage/
+htmlcov/
+.tox/
+.nox/
+.pytest_cache/
+playwright-report/
+test-results/
+
+# MyPy and Bandit
+.mypy_cache/
+.bandit/
+
+# AI product team kit
+# Live "who is working" status for the board page. It changes every few seconds.
+board-status.js
+# The packaged copy of the app, rebuilt by the /package command
+deploy/
+
+# The kit's own zip file, if it was left in the project folder
+ai-product-team-kit*.zip
+# Each person's own Claude Code settings
+.claude/settings.local.json

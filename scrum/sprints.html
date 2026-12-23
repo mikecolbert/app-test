@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Reload every 5 seconds so the page follows the team as stories move. -->
+  <meta http-equiv="refresh" content="5">
+  <title>Sprints and velocity</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem auto; padding: 0 1rem; max-width: 60rem; background: #f3f4f6; color: #191919; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.75rem; }
+    a { color: #1d4ed8; }
+    section { background: #ffffff; border-radius: 8px; padding: 0.8rem 1rem; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+    .goal { margin-top: 0; }
+    .tiles { list-style: none; display: flex; gap: 1.5rem; padding: 0; margin: 0.5rem 0 1rem; flex-wrap: wrap; }
+    .tiles li { color: #666666; }
+    .big { display: block; font-size: 1.8rem; font-weight: 600; color: #191919; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    caption { text-align: left; color: #666666; padding-bottom: 0.4rem; }
+    th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e7e7e7; vertical-align: top; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+    svg { width: 100%; max-width: 640px; height: auto; display: block; }
+    svg .axis { font-size: 12px; fill: #666666; }
+    svg .value { font-size: 12px; fill: #191919; font-weight: 600; }
+    .legend { display: flex; gap: 1.25rem; color: #666666; font-size: 0.9rem; margin: 0 0 0.25rem; }
+    .legend i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; margin-right: 0.4rem; }
+    .empty { color: #666666; }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Sprints and velocity</h1>
+  <p><a href="board.html">Kanban board</a> &middot; <a href="stories.html">Stories</a> &middot; <a href="guide.html">Guide</a></p>
+
+  <main>
+    <h2>Current sprint</h2>
+    <section><p class="empty">No sprint is running. Type /plan-sprint in Claude Code to start one.</p>
+    </section>
+
+    <h2>Velocity</h2>
+    <section>
+      <p>Velocity is the number of points the team completes in a sprint. A story counts only when it is done and the student accepted it. No sprint has been closed yet.</p>
+      <p class="empty">The chart appears after the first sprint is closed.</p>
+    </section>
+
+    <h2>Sprint history</h2>
+    <section class="scroll">
+      <p class="empty">No sprint has ended yet.</p>
+    </section>
+  </main>
+</body>
+</html>
