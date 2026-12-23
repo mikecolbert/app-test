@@ -2,7 +2,7 @@
 id: US-003
 title: Color picker
 status: backlog
-priority: 5
+priority: 4
 points: 5
 refined: no
 sprint:
@@ -24,3 +24,8 @@ As a shopper, I want to preview the bottle in different colors, so that I can pi
 ## Activity log
 
 - 2026-12-23: Product Owner created the story.
+- 2026-12-23: The student changed the priority from 5 to 4.
+- 2026-12-23: The student changed the priority from 4 to 3.
+- 2026-12-23: The student changed the priority from 3 to 2.
+- 2026-12-23: The student changed the priority from 2 to 1.
+- 2026-12-23: The student changed the priority from 1 to 4.

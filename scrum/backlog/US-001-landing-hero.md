@@ -1,14 +1,16 @@
 ---
 id: US-001
 title: Product hero section
-status: backlog
-priority: 3
+status: ready
+priority: 1
 points: 3
-refined: no
-sprint:
+refined: yes
+sprint: 1
 qa_signoff: pending
 security_signoff: pending
 accepted: pending
+qa_fails: 0
+security_fails: 0
 ---
 
 ## User story
@@ -17,12 +19,25 @@ As a shopper, I want to see what the bottle is as soon as the page loads, so tha
 
 ## Acceptance criteria
 
-- [ ] Given I open the page, when it loads, then I see the product name (Owala 32 oz), a one-sentence description, and a picture of a bottle.
-- [ ] Given I use a screen reader, when I reach the picture, then I hear a description of the bottle.
-- [ ] Given a screen 320 pixels wide, when I view the section, then the text and picture stack and nothing scrolls sideways.
-- [ ] Given I open the page, when I look at the top or bottom of it, then a notice says this is a student project not affiliated with or endorsed by Owala.
-- [ ] Given I view the page, when I check its images, then none is an Owala logo or photo used without permission.
+- [ ] Given a desktop-sized screen, when the page loads, then without scrolling I see the product name (Owala FreeSip 32 oz), a one-sentence description that makes no claim beyond "a 32 oz insulated stainless steel bottle with the FreeSip lid", and an original SVG drawing of the bottle, kept in this project's own files.
+- [ ] Given I use a screen reader, when I reach the drawing, then I hear a text description of the bottle.
+- [ ] Given a screen 320 pixels wide, when I view the section, then the text and drawing stack and nothing scrolls sideways.
+- [ ] Given I open the page, when I look at the top or bottom of it, then a visible notice says this is a student project not affiliated with or endorsed by Owala.
+- [ ] Given I view the page, when I check its images, then none is an Owala logo or an Owala photo.
 
 ## Activity log
 
 - 2026-12-23: Product Owner created the story.
+- 2026-12-23: The student changed the priority from 3 to 4.
+- 2026-12-23: The student changed the priority from 4 to 5.
+- 2026-12-23: The student changed the priority from 5 to 6.
+- 2026-12-23: The student changed the priority from 6 to 5.
+- 2026-12-23: The student changed the priority from 5 to 4.
+- 2026-12-23: The student changed the priority from 4 to 3.
+- 2026-12-23: The student changed the priority from 3 to 2.
+- 2026-12-23: The student changed the priority from 2 to 1.
+- 2026-12-23: The student changed the priority from 1 to 2.
+- 2026-12-23: The student changed the priority from 2 to 1.
+- 2026-12-23: Product Owner refined the criteria: FreeSip model, original SVG drawing.
+- 2026-12-23: Developer estimated the story; Product Owner marked it refined.
+- 2026-12-23: Committed to Sprint 1. Moved to the Sprint Backlog.

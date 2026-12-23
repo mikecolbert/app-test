@@ -2,7 +2,7 @@
 id: US-004
 title: Buy button
 status: backlog
-priority: 1
+priority: 9
 points: 1
 refined: no
 sprint:
@@ -24,3 +24,12 @@ As a shopper, I want a clear way to buy the bottle, so that I can purchase it fr
 ## Activity log
 
 - 2026-12-23: Product Owner created the story.
+- 2026-12-23: The student changed the priority from 1 to 2.
+- 2026-12-23: The student changed the priority from 2 to 3.
+- 2026-12-23: The student changed the priority from 3 to 4.
+- 2026-12-23: The student changed the priority from 4 to 5.
+- 2026-12-23: The student changed the priority from 5 to 4.
+- 2026-12-23: The student changed the priority from 4 to 3.
+- 2026-12-23: The student changed the priority from 3 to 2.
+- 2026-12-23: The student changed the priority from 2 to 8.
+- 2026-12-23: The student changed the priority from 8 to 9.
