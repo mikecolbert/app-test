@@ -26,3 +26,8 @@ ended: 2026-12-23
 - US-005 (2 pts): Specifications table was accepted.
 
 ## Retrospective
+
+- Numbers: 7 of 7 committed points completed (capacity 8). No QA or Security fails, nothing removed or rejected.
+- Went well: official facts written into stories first, small stories, clean testing.
+- Did not go well: the drinks safety warning was not planned into any sprint story (since added to US-007); no testing on a real screen reader, phone, Safari or Firefox.
+- Agreed change: before each sprint review, the student gets a short checklist for trying the app on their own phone, Safari and a screen reader.

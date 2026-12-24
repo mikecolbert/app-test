@@ -120,4 +120,4 @@ A static landing page: plain HTML, Bootstrap 5.3 for styling (chosen by the stud
 
 Changes the team agreed in its retrospectives. Every agent follows them. The Product Owner adds a line here after each retrospective.
 
-- None yet.
+- Before each sprint review, the Product Owner gives the student a short checklist for trying the accepted-candidate stories on their own phone, in Safari, and with a screen reader (VoiceOver).
