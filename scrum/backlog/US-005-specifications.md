@@ -8,7 +8,7 @@ refined: yes
 sprint: 1
 qa_signoff: pass
 security_signoff: pass
-accepted: pending
+accepted: yes
 qa_fails: 0
 security_fails: 0
 ---
@@ -55,3 +55,4 @@ As a shopper, I want to check size and care details, so that I know the bottle f
 - 2026-12-23: Developer finished (index.html). Moved to QA & Accessibility.
 - 2026-12-23: QA & Accessibility returned PASS. Moved to Security Review.
 - 2026-12-23: Security returned PASS. Story Done.
+- 2026-12-23: Accepted by the student at the sprint review.
