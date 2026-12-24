@@ -107,7 +107,7 @@ One `.gitignore` file at the top of the project covers every folder below it. Ad
 <!-- Instructor or student: describe the stack here so every agent builds the same way.
      Example: "Next.js with TypeScript, Supabase for the database and login, deployed on Vercel." -->
 
-Not chosen yet. The Product Owner should ask the student which stack to use before the first story is built, then record the answer here.
+A static landing page: plain HTML, Bootstrap 5.3 for styling (chosen by the student), and plain JavaScript only where a story needs it. No build step and no server. Bootstrap is loaded from a CDN with a pinned version and an integrity hash.
 
 ## Coding standards
 

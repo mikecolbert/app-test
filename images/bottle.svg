@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original drawing made for this student project. No logos or brand artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 520" width="240" height="520">
+  <!-- Carry loop -->
+  <path d="M82 70 V42 Q82 16 120 16 Q158 16 158 42 V70"
+        fill="none" stroke="#263238" stroke-width="14" stroke-linecap="round"/>
+  <!-- Lid -->
+  <rect x="58" y="58" width="124" height="72" rx="20" fill="#37474f"/>
+  <!-- Push button on the front of the lid -->
+  <rect x="100" y="80" width="40" height="28" rx="10" fill="#ffb74d"/>
+  <!-- Band between the lid and the bottle -->
+  <rect x="66" y="130" width="108" height="20" fill="#b0bec5"/>
+  <!-- Bottle body -->
+  <path d="M66 150 H174 Q196 170 196 205 V468 Q196 504 160 504 H80 Q44 504 44 468 V205 Q44 170 66 150 Z"
+        fill="#00796b"/>
+  <!-- Highlight that makes the body look rounded -->
+  <rect x="64" y="200" width="16" height="264" rx="8" fill="#ffffff" opacity="0.3"/>
+</svg>
